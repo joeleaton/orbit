@@ -19,7 +19,7 @@ input ──▶ 10 s stereo ring buffer
        │                 │
        └──────┬──────────┘
               ▼
-      (A + B) × 0.5 ──▶ Dry/Wet ──▶ Master ──▶ out
+      (A + B) ──▶ Dry/Wet ──▶ Master ──▶ soft-clip ──▶ out
 ```
 
 Stereo in, stereo out. Both engines process both channels. The stereo
@@ -67,7 +67,7 @@ Each engine has the same set of parameters, prefixed `a_` or `b_`.
 | Display | ID | Range | Default | Notes |
 |---|---|---|---|---|
 | X-Feedback | `cross_feedback` | 0–0.98 | 0.3 | Cross-feedback between engines |
-| Dry/Wet | `dry_wet` | 0–1 | 0.8 | Blend of original and processed |
+| Dry/Wet | `dry_wet` | 0–1 | 0.8 | Equal-power blend of original and processed |
 | Master | `master_gain` | −60 to +6 dB | 0 dB | Output gain. Skew 2.0: more resolution near 0 dB |
 
 ### Gravity wells (saved with presets)
@@ -110,15 +110,21 @@ continuous parameters are smoothed (about 5 ms) so automation doesn't click.
 - Reads from the shared 10-second stereo buffer, with up to 64 overlapping grains.
 - Each grain has a Hann window, linear-interpolated playback for pitch
   shifting, and its own Gaussian stereo pan.
+- **Position** takes effect at once: playing grains crossfade (20 ms) to the
+  new place in the buffer, whatever their size.
 - **Brownian scanning:** the read position drifts randomly with Spray
-  and is pulled back toward Position (×0.999 per block), so textures
-  evolve instead of looping.
+  and is pulled back toward Position, so textures evolve instead of looping.
+- Grains that would run into the write head crossfade past it, so they don't click.
 - The output is scaled by `1/√(active grains)` so high densities don't clip.
 
 ### ProbabilityGate: chopper
 
-Syncs to the host tempo, with an internal tempo if the host doesn't
-send one. On each subdivision it rolls against Probability: open
+While the host is playing, steps are locked to the bar: they land on the
+beat grid wherever playback starts, and restart on every bar line. When
+it's stopped, or doesn't report a position, the gate free-runs at the
+current tempo. Only the gate is locked. Each engine's modulator (Freq
+and Jitter) runs independently of the tempo, so it can speed up, slow
+down and drift against the chops. On each subdivision it rolls against Probability: open
 passes audio, closed is silence. Transitions are smoothed (about 2 ms)
 and each gate event re-randomises the pan position.
 
@@ -156,7 +162,17 @@ Each well pushes nearby points toward it with a smoothstep falloff:
 | Element strength | Ring 60% · grain dots 50% · playhead 90% |
 | Overshoot guard | Displacement capped at 80% of the distance to the well |
 
-Gravity is visual only. It doesn't change the audio directly.
+**On the sound** (`GravityField`): wells pull the grains of any orbit within the
+same 350 px reach and falloff. Audio always uses the canvas at its default size
+(1140 × 337), so resizing the window doesn't change the sound.
+
+| Well placed | Effect on the grains |
+|---|---|
+| Above / below | Pitch up / down, up to 12 semitones per well (24 in total) |
+| Left / right | Pans that way, and reads from nearer the well's place in the buffer |
+
+Each grain circles the orbit at the playhead's speed (Freq ÷ 4), so the bend
+rises and falls as it passes a well. Bypassed, or with no wells, there is no effect.
 
 ---
 
@@ -201,6 +217,13 @@ Gravity is visual only. It doesn't change the audio directly.
 ---
 
 ## Changelog
+
+### 1.2
+- Gravity wells now act on the sound: they bend grain pitch and pull Position and panning. Bypassed turns this off.
+- Position responds straight away, at any grain size. Before, it could take half a minute or more to arrive.
+- The chop gate locks to the host's beats and bar lines while playing, including loops and odd time signatures.
+- Dry/Wet is now an equal-power blend with a louder wet signal, and the output is soft-clipped.
+- Grains no longer click when they meet the point where new audio is being recorded.
 
 ### 1.1
 - Larger, easier-to-read text throughout, with brighter secondary text and bigger section headings.

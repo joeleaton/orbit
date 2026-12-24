@@ -17,7 +17,7 @@ Ships as **Audio Unit**, **VST3** and **Standalone**.
 Get the latest version from **[Releases](https://github.com/joeleaton/orbit/releases/latest)**.
 
 Direct link to the current version:
-**[Orbit-1.1.zip](https://github.com/joeleaton/orbit/releases/download/v1.1/Orbit-1.1.zip)**
+**[Orbit-1.2.zip](https://github.com/joeleaton/orbit/releases/download/v1.2/Orbit-1.2.zip)**
 
 Unzip it and follow the install steps below (they're also in the bundled README).
 
@@ -33,20 +33,21 @@ Unzip it and follow the install steps below (they're also in the bundled README)
 
 ---
 
-## What's new in 1.1
+## What's new in 1.2
 
-- **Easier-to-read interface.** Labels and values are noticeably larger, secondary text is much brighter, and section headings (Modulation, Granular, Gate · Pan, Global) are bigger and bolder.
-- **Title-case labels.** "FM Depth", "X-Feedback", "Dry/Wet" and so on, instead of all caps.
-- **Preset reference markers.** After you load a preset, turning a dial leaves a small tick on its outer edge, in the dial's colour, showing where the preset had it. Handy for experimenting and finding your way back.
-- **More breathing room.** The control panels have more vertical spacing and the default window is a little larger (1140 × 780). The minimum size is now 1020 × 620 so nothing overlaps.
-- **A better starting sound.** The default/Init state now gives you something to hear and see straight away: Position 0.3 / 0.7, Size 0.3 on both engines, Engine B Freq 5 Hz, Dry/Wet 0.8.
-- **New docs.** The User Guide and Reference are now readable online: see the links on the [project page](https://github.com/joeleaton/orbit).
+- **Gravity wells you can hear.** Wells now pull on the grains as well as the graphics. Place one above an orbit to bend its pitch up, below to bend it down, or to the side to pull its panning and Position. Closer wells pull harder, and **Bypassed** switches the effect off.
+- **Position responds straight away.** Drag a ring and you hear the new spot in the buffer at once, at any grain size. Before, it could take half a minute or more to get there.
+- **Chops lock to the bar.** While your DAW is playing, the gate stays on the beat grid wherever you press play, including loops and odd time signatures. Freq and Jitter still run free of the tempo, so the grains can speed up and slow down against the locked chops.
+- **Fuller Dry/Wet.** The blend is now equal-power with a louder wet signal, and the output is soft-clipped.
+- **Fewer clicks.** Grains no longer click when they meet the point where new audio is being recorded.
+
+**Updating from 1.1:** existing projects may sound different. The wet signal is up to 6 dB louder, presets now start at their saved Position, and any gravity wells you've placed will affect the sound.
 
 ---
 
 ## Install (short version)
 
-Unzip `Orbit-1.1.zip` and drag from its `Plug-ins/` folder:
+Unzip `Orbit-1.2.zip` and drag from its `Plug-ins/` folder:
 
 - `Orbit.component` → `~/Library/Audio/Plug-Ins/Components/` (Logic, MainStage, GarageBand)
 - `Orbit.vst3` → `~/Library/Audio/Plug-Ins/VST3/` (Ableton Live, Cubase, Reaper, Bitwig, Studio One, …)

@@ -66,7 +66,7 @@ reads from the buffer, and **how much** the engines feed each other.
 ┌──────────────────────────────────────────────────────────────────┐
 │ ORBIT │ [Preset ▾] ◀ ▶ Save Delete          Out ▬▬▬  ⚙  CPU 2.1% │ TOP BAR
 ├──────────────────────────────────────────────────────────────────┤
-│ Orbit v1.1              [ Gravity 0/4 ]                   Field  │
+│ Orbit v1.2              [ Gravity 0/4 ]                   Field  │
 │                                                  Dist · Overlap  │
 │                    (  A  ) · · · · · (  B  )                     │ CANVAS
 │ A                                                             B  │
@@ -160,7 +160,11 @@ Size or Freq), and the cursor changes to a hand.
 ## 5. Gravity Wells
 
 You can drop up to four gravity wells on the canvas. They bend the
-orbit rings, grain dots and playheads toward them.
+orbit rings, grain dots and playheads toward them, and pull on the sound too:
+
+- **A well above an orbit** bends its grains up in pitch; **below** bends them down.
+- **A well to the side** pans the grains toward it and pulls Position that way.
+- **Closer is stronger**, and wells far from an orbit do nothing to it.
 
 **Placing and removing**
 
@@ -172,7 +176,7 @@ orbit rings, grain dots and playheads toward them.
 **Gravity buttons** (shown once a well exists)
 
 - **Gravity N/4:** turns placing mode on or off and shows how many wells there are.
-- **Active / Bypassed:** turns the warping on or off. Bypassed wells stay visible but faded.
+- **Active / Bypassed:** turns the pull on or off, for the picture and the sound. Bypassed wells stay visible but faded.
 - **Clear:** removes every well.
 
 Wells are saved with presets. Load **Gravity Field** to see a set-up example.
