@@ -60,7 +60,7 @@ Each engine has the same set of parameters, prefixed `a_` or `b_`.
 |---|---|---|---|---|
 | Division | `*_chop_div` | 1/2, 1/4, 1/8, 1/16, 1/32 | 1/8 / 1/8 | Beat subdivision for the gate |
 | Probability | `*_chop_prob` | 0–1 | 0.5 / 0.5 | Chance the gate opens on each step (1 = always) |
-| Pan Mod | `*_pan_mod` | −1 to +1 | −0.3 / +0.4 | Stereo pan modulation bias |
+| Pan Mod | `*_pan_mod` | −1 to +1 | −0.3 / +0.4 | Moves the engine slowly between the centre and one side: negative = left, positive = right |
 
 ### Global
 
@@ -128,6 +128,15 @@ down and drift against the chops. On each subdivision it rolls against Probabili
 passes audio, closed is silence. Transitions are smoothed (about 2 ms)
 and each gate event re-randomises the pan position.
 
+### Pan Mod
+
+Each engine's output drifts between the centre and one side:
+`pan = PanMod × (0.5 + 0.5 × sin(phase))`, where the phase moves at 0.5 radians
+per second (about 12.6 s a cycle) and engine B is 1.2 radians ahead. At ±1 it
+travels all the way to that side; at 0 the engine is untouched. The whole
+stereo image moves, so nothing is lost from the far side. Pan Mod comes after
+the cross-feedback tap, so it doesn't change how the engines interact.
+
 ### Cross-feedback
 
 At the end of each block, A's output becomes B's feedback input and
@@ -149,7 +158,8 @@ from 0.6 up the engines build recursively.
 
 **Orbit radius** = `20 px + (0.32 × canvas height − 20 px) × size^0.6`.
 
-**Pan wobble** = `PanMod × 14 px × sin(time × 0.5 + engine × 1.2)`.
+**Pan wobble** = `PanMod × 14 px × sin(phase)`, using the same phase as the
+sound (see Pan Mod below), so the ring and the audio move together.
 
 ### Gravity
 
@@ -217,6 +227,10 @@ rises and falls as it passes a well. Bypassed, or with no wells, there is no eff
 ---
 
 ## Changelog
+
+### 1.2.1
+- Pan Mod now moves the sound: each engine drifts between the centre and one side, in time with its ring on the canvas. Before, it only moved the graphics.
+- The dashed Pan Mod arc now shows the correct side: left for negative, right for positive.
 
 ### 1.2
 - Gravity wells now act on the sound: they bend grain pitch and pull Position and panning. Bypassed turns this off.

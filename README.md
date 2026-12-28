@@ -17,7 +17,7 @@ Ships as **Audio Unit**, **VST3** and **Standalone**.
 Get the latest version from **[Releases](https://github.com/joeleaton/orbit/releases/latest)**.
 
 Direct link to the current version:
-**[Orbit-1.2.zip](https://github.com/joeleaton/orbit/releases/download/v1.2/Orbit-1.2.zip)**
+**[Orbit-1.2.1.zip](https://github.com/joeleaton/orbit/releases/download/v1.2.1/Orbit-1.2.1.zip)**
 
 Unzip it and follow the install steps below (they're also in the bundled README).
 
@@ -33,7 +33,14 @@ Unzip it and follow the install steps below (they're also in the bundled README)
 
 ---
 
-## What's new in 1.2
+## What's new in 1.2.1
+
+- **Pan Mod now moves the sound.** Each engine drifts slowly between the centre and one side: negative goes left, positive goes right, and higher settings travel further. The ring on the canvas moves in time with it. Before, Pan Mod only moved the graphics.
+- **Pan Mod arc fixed.** The dashed arc around each ring now shows the correct side.
+
+**Updating from 1.2:** the factory presets all use Pan Mod, so they now have gentle stereo movement. Set Pan Mod to 0 for the previous sound.
+
+### Also new since 1.1
 
 - **Gravity wells you can hear.** Wells now pull on the grains as well as the graphics. Place one above an orbit to bend its pitch up, below to bend it down, or to the side to pull its panning and Position. Closer wells pull harder, and **Bypassed** switches the effect off.
 - **Position responds straight away.** Drag a ring and you hear the new spot in the buffer at once, at any grain size. Before, it could take half a minute or more to get there.
@@ -47,7 +54,7 @@ Unzip it and follow the install steps below (they're also in the bundled README)
 
 ## Install (short version)
 
-Unzip `Orbit-1.2.zip` and drag from its `Plug-ins/` folder:
+Unzip `Orbit-1.2.1.zip` and drag from its `Plug-ins/` folder:
 
 - `Orbit.component` → `~/Library/Audio/Plug-Ins/Components/` (Logic, MainStage, GarageBand)
 - `Orbit.vst3` → `~/Library/Audio/Plug-Ins/VST3/` (Ableton Live, Cubase, Reaper, Bitwig, Studio One, …)

@@ -66,7 +66,7 @@ reads from the buffer, and **how much** the engines feed each other.
 ┌──────────────────────────────────────────────────────────────────┐
 │ ORBIT │ [Preset ▾] ◀ ▶ Save Delete          Out ▬▬▬  ⚙  CPU 2.1% │ TOP BAR
 ├──────────────────────────────────────────────────────────────────┤
-│ Orbit v1.2              [ Gravity 0/4 ]                   Field  │
+│ Orbit v1.2.1            [ Gravity 0/4 ]                   Field  │
 │                                                  Dist · Overlap  │
 │                    (  A  ) · · · · · (  B  )                     │ CANVAS
 │ A                                                             B  │
@@ -148,8 +148,9 @@ Size or Freq), and the cursor changes to a hand.
 
 - **Grain dots** around each ring: one per grain (**Density**). They
   scatter more as **Spray** goes up.
-- **Wobble:** with **Pan Mod** on, the orbit drifts side to side. A
-  dashed half-arc shows which side the pan is biased toward.
+- **Wobble:** with **Pan Mod** on, the engine's sound drifts between the
+  centre and one side, and the orbit wobbles in time with it. A dashed
+  half-arc shows which side: left for negative, right for positive.
 - **Dotted line between orbits:** the cross-feedback amount. It gets
   thicker and brighter above 0.5.
 - **Amber glow:** appears where the two orbits overlap, brighter with
