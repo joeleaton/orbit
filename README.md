@@ -14,10 +14,8 @@ Ships as **Audio Unit**, **VST3** and **Standalone**.
 
 ## Download
 
-Get the latest version from **[Releases](https://github.com/joeleaton/orbit/releases/latest)**.
-
-Direct link to the current version:
-**[Orbit-1.2.1.zip](https://github.com/joeleaton/orbit/releases/download/v1.2.1/Orbit-1.2.1.zip)**
+Get Orbit free from **[joeleaton.co.uk](https://joeleaton.co.uk/projects/orbit/)**.
+Enter your email at the checkout and you'll be sent the download link.
 
 Unzip it and follow the install steps below (they're also in the bundled README).
 
